@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="js-anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOSHI — Evangel Yoshiya G. Aranas</title>
+<meta name="description" content="Evangel Yoshiya G. Aranas — Full-stack &amp; security portfolio. Hover to unmask.">
+<link rel="icon" href="favicon.ico?v=8" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Anton&family=Playfair+Display:wght@700;900&display=swap">
+<link rel="preload" as="image" href="assets/model-a.webp?v=6">
+<link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+
+<!-- ============ HERO: YOSHI unmask trail ============ -->
+<main id="stage" aria-label="YOSHI hero">
+  <div class="tex" id="tex" aria-hidden="true"></div>
+
+  <div id="frame">
+    <svg id="chevTR" class="chev" viewBox="0 0 1440 900" aria-hidden="true"><polygon points="560,-400 723,-400 1515,195 1352,195"/></svg>
+    <svg id="chevL" class="chev" viewBox="0 0 1440 900" aria-hidden="true"><polygon points="-54,462 101,462 281,642 281,660 -60,926 -60,792 134,636"/></svg>
+
+    <div id="wm" aria-hidden="true">
+      <div class="band">YOSHI</div>
+      <div class="glass g1 rv"></div>
+      <div class="glass g2 rv">
+        <svg class="edge" viewBox="0 0 859 490" preserveAspectRatio="none"><polyline points="0.5,490 0.5,110 110,0.5 859,0.5"/></svg>
+        <i class="hatch"></i>
+      </div>
+    </div>
+
+    <div id="model">
+      <img id="mimg" src="assets/model-a.webp?v=6" alt="Evangel Yoshiya G. Aranas in a hooded rain shell, smoked visor and face mask, with a black sling bag" width="2048" height="1360">
+      <canvas id="gl" aria-hidden="true"></canvas>
+    </div>
+
+    <svg id="deco" class="rv" viewBox="0 0 1440 900" aria-hidden="true">
+      <line x1="282" y1="626" x2="462" y2="497" stroke-opacity=".55"/>
+      <g stroke-width="1.2" stroke-opacity=".8">
+        <g transform="translate(265 83)"><circle r="7"/><path d="M-13 0H13M0 -13V13"/></g>
+        <g transform="translate(980 433)"><circle r="7"/><path d="M-13 0H13M0 -13V13"/></g>
+        <g transform="translate(1188 578)"><circle r="7"/><path d="M-13 0H13M0 -13V13"/></g>
+      </g>
+    </svg>
+
+    <div id="tags">
+      <svg class="lead rv" viewBox="0 0 1440 900" aria-hidden="true"><path d="M390 412 H447 L622 252"/><path d="M371 466 H452 L638 320"/></svg>
+      <button type="button" class="tag rv" id="tag1" data-go="3" style="left:222px;top:401px">MOD 01 / Frontend &amp; UI</button>
+      <button type="button" class="tag rv" id="tag2" data-go="1" style="left:196px;top:455px">MOD 02 / Security &amp; Net</button>
+      <div class="brks rv" aria-hidden="true">
+        <i class="brk tl" style="left:215px;top:393px"></i><i class="brk tl" style="left:189px;top:447px"></i>
+        <i class="brk br" id="brk1" style="left:383px;top:419px"></i><i class="brk br" id="brk2" style="left:364px;top:473px"></i>
+      </div>
+    </div>
+  </div>
+
+  <a class="logo rv" href="./" aria-label="YOSHI home"><i></i><i></i><i></i></a>
+  <nav class="nav rv" aria-label="Primary">
+    <a href="#about" data-go="0">About</a><a href="#certs" data-go="1">Certs</a><a href="#skills" data-go="2">Skills</a><a href="#work" data-go="3">Work</a><a href="https://www.linkedin.com/in/evangel-yoshiya-aranas-88b352414/" target="_blank" rel="noopener">Contact</a>
+  </nav>
+
+  <section class="card rv" aria-label="Intro">
+    <svg class="xh" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M0 12h24M12 0v24"/></svg>
+    <p class="eyebrow">Full-Stack &amp; Security</p>
+    <h1>Built for the stack.<br>Hardened for the web.</h1>
+  </section>
+
+  <button class="hint rv" type="button" aria-label="Scroll into the portfolio">
+    <span>Hover to unmask / click a tag to explore</span>
+    <span>Scroll ↓</span>
+  </button>
+</main>
+
+<div id="tip" aria-hidden="true"><b></b><span>Click to view <em>[Specs]</em></span></div>
+<div id="spec" role="dialog" aria-modal="false" aria-labelledby="specT" hidden>
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h3 id="specT"><i></i><span></span></h3>
+  <ul></ul>
+</div>
+
+<!-- ============ PORTFOLIO: Laptop dive ============ -->
+<section id="lap" aria-label="Portfolio" aria-hidden="true">
+  <div class="lframe d-fade">
+    <img class="caseplate" id="caseplate" alt="" draggable="false">
+    <div class="screen">
+      <div class="sin">
+
+        <!-- 01 ABOUT -->
+        <article class="pane" data-i="0" aria-label="About">
+          <header class="ph"><span class="ph-l">File 001 / 私について</span><div class="brand"><span class="jp">エヴァンジェル·ヨシヤ</span><span class="en">EVANGEL YOSHIYA</span></div><nav class="tabs"></nav></header>
+          <div class="pbody about scroll">
+            <figure class="pcard"><img src="assets/portrait-sm.webp?v=6" alt="Portrait of Evangel Yoshiya G. Aranas wearing a blue-gray collared shirt"><figcaption><b>Evangel Yoshiya G. Aranas</b><span>Developer · Learner</span></figcaption></figure>
+            <div class="acopy">
+              <p class="kick">About · 自己紹介</p>
+              <h2>Learning in public.<br>Building with intention.</h2>
+              <p class="lede">A personal space for the things I build, the ideas I explore, and the lessons I keep. I connect interfaces, server logic and databases through practical projects, and I’m studying security with careful, evidence-based investigation.</p>
+              <p class="kick">Currently studying</p>
+              <ol class="learn"></ol>
+              <p class="links"><a href="https://github.com/Yoshi-dev-mode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub ↗</a><a href="https://www.linkedin.com/in/evangel-yoshiya-aranas-88b352414/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>LinkedIn ↗</a></p>
+            </div>
+          </div>
+          <footer class="pf"><span>© Evangel Yoshiya G. Aranas. All rights reserved.</span><span>GH / IN</span></footer>
+        </article>
+
+        <!-- 02 CERTIFICATIONS -->
+        <article class="pane" data-i="1" aria-label="Certifications">
+          <header class="ph"><span class="ph-l">File 002 / 資格</span><div class="brand"><span class="jp">エヴァンジェル·ヨシヤ</span><span class="en">EVANGEL YOSHIYA</span></div><nav class="tabs"></nav></header>
+          <div class="pbody certs">
+            <div class="chead"><h2>Certifications <sup id="ccount">43</sup></h2><div class="chips" id="cchips"></div></div>
+            <ol class="clist scroll" id="clist"></ol>
+          </div>
+          <footer class="pf"><span>Each entry links to its original credential.</span><span>IBM · Google · Cisco · Coursera</span></footer>
+        </article>
+
+        <!-- 03 SKILLS -->
+        <article class="pane" data-i="2" aria-label="Skills">
+          <header class="ph"><span class="ph-l">File 003 / 技能</span><div class="brand"><span class="jp">エヴァンジェル·ヨシヤ</span><span class="en">EVANGEL YOSHIYA</span></div><nav class="tabs"></nav></header>
+          <div class="pbody skills scroll" id="skills"></div>
+          <footer class="pf"><span>Drawn from my projects and coursework.</span><span>Toolkit / 2026</span></footer>
+        </article>
+
+        <!-- 04 PROJECTS — Vasari shelf -->
+        <article class="pane" data-i="3" aria-label="Projects">
+          <header class="ph"><span class="ph-l">File 004 / 作品</span><div class="brand"><span class="jp">エヴァンジェル·ヨシヤ</span><span class="en">EVANGEL YOSHIYA</span></div><nav class="tabs"></nav></header>
+          <div class="pbody shelf">
+            <div class="sfilter" id="sfilter"></div>
+            <div class="srow">
+              <button class="sarr" data-d="-1" type="button" aria-label="Previous project">←</button>
+              <div class="svp"><div class="strack" id="strack"></div></div>
+              <button class="sarr" data-d="1" type="button" aria-label="Next project">→</button>
+            </div>
+            <div class="sinfo" id="sinfo"></div>
+          </div>
+          <footer class="pf"><span>© Evangel Yoshiya G. Aranas. All rights reserved.</span><span>Yoshi-dev-mode</span></footer>
+        </article>
+
+        <div class="flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lui">
+    <button class="ltag t1" type="button" data-act="hero">my studio</button>
+    <button class="ltag t2" type="button" data-act="work">portfolio</button>
+    <a class="ltag t3" href="https://www.linkedin.com/in/evangel-yoshiya-aranas-88b352414/" target="_blank" rel="noopener">contacts</a>
+    <a class="ltag t4" href="https://www.linkedin.com/in/evangel-yoshiya-aranas-88b352414/" target="_blank" rel="noopener">discuss a project</a>
+    <button class="llogo" type="button" data-act="hero">YOSHIYA</button>
+
+    <div class="ticket"><i></i><i></i><i></i><i></i><h2></h2><div class="rows"><div></div><div></div><div></div></div></div>
+    <div class="desc"><div class="k"></div><p></p><div class="num"></div></div>
+
+    <button class="nav-case prev" type="button"><span class="c"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="lb">previous <br>case</span></button>
+    <button class="nav-case next" type="button"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="lb">next <br>case</span></button>
+  </div>
+</section>
+
+<div id="wipe" aria-hidden="true"></div>
+<div id="ld" aria-hidden="true"><div class="word"><span>Y</span><span>O</span><span>S</span><span>H</span><span>I</span></div><div class="bar"></div></div>
+
+<script src="data.js?v=6"></script>
+<script src="app.js?v=7"></script>
+</body>
+</html>
