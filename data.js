@@ -86,7 +86,10 @@ window.PORTFOLIO = {
       tech: ["Next.js", "React", "TypeScript", "Recharts"], bg: "#c9a24a", fg: "#1d1a14", motif: "bars" },
     { title: "Botium Toys Assessment", repo: "botium-toys-security-assessment", group: "security", category: "Cybersecurity learning", year: "2026",
       desc: "A document-based educational case study reviewing reported security controls, risks, and compliance gaps, with prioritized remediation recommendations.",
-      tech: ["Risk assessment", "PCI DSS", "GDPR", "SOC criteria"], bg: "#3a3f4a", fg: "#e9eaee", motif: "shield" }
+      tech: ["Risk assessment", "PCI DSS", "GDPR", "SOC criteria"], bg: "#3a3f4a", fg: "#e9eaee", motif: "shield" },
+    { title: "LEBC Admin Portal", repo: "lebc-admin-portal-demo", demo: "https://lebc-admin-portal-demo.vercel.app", group: "web", category: "PWA · admin portal demo", year: "2026",
+      desc: "An installable church admin portal and membership management PWA with a 1-click fictional-data browser demo; production runs on Supabase Auth, PostgreSQL RLS, and private storage.",
+      tech: ["HTML", "CSS", "JavaScript", "Supabase"], bg: "#144718", fg: "#e8f5e9", motif: "portal" }
   ],
 
   certifications: [

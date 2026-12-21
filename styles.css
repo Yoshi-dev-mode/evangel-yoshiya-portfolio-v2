@@ -335,7 +335,8 @@ body.is-case .nav-case.dim{opacity:.45}
 .sinfo h3{font:700 max(15px,2cqw)/1.05 "Playfair Display",Georgia,serif}
 .sinfo .cat{font-size:max(8.5px,.72cqw);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .sinfo p{font-size:max(10px,.9cqw);line-height:1.4;color:#4a4740}
-.sinfo a{font-size:max(9px,.78cqw);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;margin-top:.3cqh}
+.sinfo .slinks{display:flex;gap:1.6cqw;align-items:center;justify-content:center;margin-top:.3cqh}
+.sinfo a{font-size:max(9px,.78cqw);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor}
 
 @container scr (min-width:601px){
   .ph,.chead{padding-right:10.5cqw}

@@ -41,7 +41,7 @@ I am **Evangel Yoshiya G. Aranas** — learning in public and building with inte
   - **About:** Half-body portrait card, study tracks (`01`–`05`), and direct GitHub/LinkedIn links.
   - **Certifications:** All **43 credentials** filterable by issuer (`Google`, `IBM`, `Coursera`, `Google Cloud`, `Cisco`), each linking directly to its verification record.
   - **Skills:** Six categorized toolkit cards (`Frontend`, `Backend & data`, `Cloud & DevOps`, `AI engineering`, `Security & networking`, `Tools & workflow`) with monochrome SVG icons on headers and skill pills.
-  - **Vasari VHS Project Shelf:** Interactive horizontal shelf of VHS spines and centered cover cards for all 7 public repositories, filterable by `All`, `Web`, and `Security`.
+  - **Vasari VHS Project Shelf:** Interactive horizontal shelf of VHS spines and centered cover cards for all 8 public repositories, filterable by `All`, `Web`, and `Security`.
 - ♿ **Responsive & Reduced-Motion Aware:** Scales cleanly from `320 px` phones to `2560 px` desktops, adapts copy for touch (`Drag to unmask / tap a piece to view`), and disables nonessential motion when `prefers-reduced-motion: reduce` is active.
 
 <div align="center">
@@ -63,6 +63,7 @@ I am **Evangel Yoshiya G. Aranas** — learning in public and building with inte
 | **05** | [LEBC Music Ministry](https://github.com/Yoshi-dev-mode/LEBC-Application-Form) | Responsive registration site | `HTML` · `CSS` · `JavaScript` · `Google Forms` |
 | **06** | [LEBC Data System](https://github.com/Yoshi-dev-mode/LEBC-data-management-system) | Searchable member directory & dashboard | `Next.js` · `React` · `TypeScript` · `Recharts` |
 | **07** | [Botium Toys Assessment](https://github.com/Yoshi-dev-mode/botium-toys-security-assessment) | Educational controls & risk assessment | `Risk assessment` · `PCI DSS` · `GDPR` · `SOC criteria` |
+| **08** | [LEBC Admin Portal](https://github.com/Yoshi-dev-mode/lebc-admin-portal-demo) ([Live Demo](https://lebc-admin-portal-demo.vercel.app)) | Installable church admin portal & PWA demo | `HTML` · `CSS` · `JavaScript` · `Supabase` |
 
 ---
 
@@ -79,7 +80,7 @@ I am **Evangel Yoshiya G. Aranas** — learning in public and building with inte
 │   ├── preview-laptop.png     # README laptop section preview screenshot
 │   └── storefront.webp        # Yoshiya Storefront cover artwork
 ├── app.js                     # WebGL shader, trail buffer, parallax, transitions & UI state
-├── data.js                    # Learning areas, 6 skill groups + SVG icons, 7 projects & 43 certs
+├── data.js                    # Learning areas, 6 skill groups + SVG icons, 8 projects & 43 certs
 ├── favicon.ico                # Multi-size browser tab icon (16/32/48)
 ├── index.html                 # Single-page markup (hero, spec dialog, laptop panes & loader)
 ├── styles.css                 # Responsive 3-tier scaling, container queries & theme tokens

@@ -559,7 +559,8 @@ const MOTIF = {
   wave: '<path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/>',
   note: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
   bars: '<path d="M4 20h16M7 17v-5M11 17V7M15 17v-8M19 17v-3"/>',
-  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'
+  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  portal: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>'
 };
 const svgM = m => `<svg viewBox="0 0 24 24">${MOTIF[m]}</svg>`;
 let sFilter = 'all', sSel = 0;
@@ -585,7 +586,8 @@ function renderShelf(pop) {
   const cov = $('.cover', track);
   track.style.transform = `translate(${-(cov.offsetLeft + cov.offsetWidth / 2)}px,-50%)`;
   const p = list[sSel];
-  $('#sinfo').innerHTML = `<h3>${p.title}</h3><span class="cat">${p.category} / No. ${String(p.i + 1).padStart(2, '0')}</span><p>${p.desc}</p><a href="https://github.com/Yoshi-dev-mode/${p.repo}" target="_blank" rel="noopener">View repository ↗</a>`;
+  const links = `${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ''}<a href="https://github.com/Yoshi-dev-mode/${p.repo}" target="_blank" rel="noopener">View repository ↗</a>`;
+  $('#sinfo').innerHTML = `<h3>${p.title}</h3><span class="cat">${p.category} / No. ${String(p.i + 1).padStart(2, '0')}</span><p>${p.desc}</p><div class="slinks">${links}</div>`;
   if (pop && !RM) cov.animate([{ transform: 'translateY(10px) scale(.96)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: DEF });
 }
 $('#strack').addEventListener('click', e => {
