@@ -411,18 +411,14 @@ function poseCase() {
     if (fit >= cover) { s = cover; y = Math.min(0, Math.max(H - 810 * s, top - 79 * s)); } else { s = fit; y = top - 79 * fit; }
     x = (W - 1440 * s) / 2;
   } else {
-    const th = ticket.offsetHeight, dh = desc.offsetHeight;
+    const th = ticket.offsetHeight;
     root.style.setProperty('--th', th + 'px');
-    const navH = .022 * H + 42 + 22, uiB = 62 + th + 18 + Math.max(60, dh) + 14;
-    const availH = Math.max(100, H - navH - uiB);
-    s = Math.min((W - 28) / 905, Math.max(.2, availH / (762 - 95)));
-    const lapH = (762 - 95) * s;
-    x = W / 2 - 720 * s; y = uiB + Math.max(0, (availH - lapH) / 2) - 95 * s;
+    return { s: 1, x: 0, y: 0 };
   }
   return { s, x, y };
 }
 function place(p) {
-  lf.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s})`;
+  lf.style.transform = isMob() ? 'none' : `translate(${p.x}px,${p.y}px) scale(${p.s})`;
   lf.classList.add('m-case');
   lf.classList.toggle('d-fade', !isMob()); lf.classList.toggle('m-fade', isMob());
 }
@@ -469,9 +465,13 @@ async function toCase(i = 0) {
   const tgt = poseCase();
   lap.style.setProperty('--ls', tgt.s);
   renderShelf(false);
-  const s0 = tgt.s * .6, ccx = tgt.x + 720 * tgt.s, ccy = tgt.y + 405 * tgt.s;
   lf.classList.remove('glide', 'm-case');
-  lf.style.transform = `translate(${ccx - 720 * s0}px,${ccy - 405 * s0}px) scale(${s0})`;
+  if (!isMob()) {
+    const s0 = tgt.s * .6, ccx = tgt.x + 720 * tgt.s, ccy = tgt.y + 405 * tgt.s;
+    lf.style.transform = `translate(${ccx - 720 * s0}px,${ccy - 405 * s0}px) scale(${s0})`;
+  } else {
+    lf.style.transform = 'none';
+  }
   lf.style.filter = RM ? 'none' : 'blur(8px)';
   lf.getBoundingClientRect();
   lap.style.setProperty('--glide', '1.2s');
@@ -485,6 +485,7 @@ function arriveCase(i) {
   body.classList.add('is-case');
   screen.style.opacity = 1; flashIt(.55, 600);
   showPane(i);
+  if (i === 3) renderShelf(false);
   A(panes[i], [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 700, fill: 'none' });
   caseIn(i, true);
   setTimeout(() => { busy = false; lf.classList.remove('glide'); }, RM ? 0 : 700);
@@ -495,6 +496,7 @@ async function swapTo(n) {
   await Promise.all([caseOut(), A(old, [{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished]);
   old.getAnimations().forEach(a => a.cancel());
   ci = n; fillCase(n); showPane(n);
+  if (n === 3) renderShelf(false);
   flashIt(.35, 420);
   A(panes[n], [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 500, fill: 'none' });
   caseIn(n, false);
