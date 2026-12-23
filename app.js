@@ -12,11 +12,13 @@ const stage = $('#stage'), frame = $('#frame'), model = $('#model'), mimg = $('#
 const wm = $('#wm'), card = $('.card'), hint = $('.hint'), tex = $('#tex');
 const tip = $('#tip'), spec = $('#spec');
 const L = { s: 1, fx: 0, fy: 0, k: 1, tier: 'L' };
+const isSmall = () => TOUCH || L.tier === 'P' || innerWidth <= 820;
 let mode = 'hero', busy = false;
 
 /* ---------------- contour texture (marching squares over value noise) ---------------- */
 (function contour() {
-  const W = 1440, H = 900, G = 12;
+  const small = TOUCH || innerWidth <= 820;
+  const W = 1440, H = 900, G = small ? 24 : 12;
   const rnd = (x, y, o) => { const n = Math.sin(x * 127.1 + y * 311.7 + o * 74.7) * 43758.5453; return n - Math.floor(n); };
   const vn = (x, y, sc, o) => {
     x /= sc; y /= sc; const xi = Math.floor(x), yi = Math.floor(y);
@@ -30,7 +32,8 @@ let mode = 'hero', busy = false;
   const T = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
   const wAt = (x, y) => { const dx = Math.abs(x - W / 2) / (W / 2), dy = Math.abs(y - H / 2) / (H / 2); return clamp((Math.max(dx * 1.05, dy * .6) - .35) / .5, 0, 1); };
   const g = ['', '', '', ''];
-  for (let lv = .30; lv <= .8001; lv += .03) {
+  const step = small ? .045 : .03;
+  for (let lv = .30; lv <= .8001; lv += step) {
     for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
       const a = v[j * nx + i], b = v[j * nx + i + 1], c = v[(j + 1) * nx + i + 1], d = v[(j + 1) * nx + i];
       const id = (a > lv) << 3 | (b > lv) << 2 | (c > lv) << 1 | (d > lv);
@@ -98,6 +101,7 @@ function layout() {
   root.classList.toggle('hide-tags', (tier === 'P' && vw < 640) || (tier === 'S' && vw < 700));
   const hs = $('span', hint);
   if (hs) hs.textContent = (TOUCH || tier === 'P') ? 'Drag to unmask / tap a piece to view' : 'Hover to unmask / click a tag to explore';
+  if (isSmall()) { tx = ty = cx = cy = 0; PX.forEach(([el]) => { el.style.translate = ''; }); }
   snapTags();
   sizeGL();
 }
@@ -119,13 +123,15 @@ const imgB = new Image(); imgB.decoding = 'async';
 
 function sizeGL() {
   if (!glOk) return;
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  const w = Math.round(Math.min(2048, 1440 * L.s * dpr)), h = Math.round(w * 956 / 1440);
+  const small = isSmall();
+  const dpr = Math.min(small ? 1.25 : 2, devicePixelRatio || 1);
+  const cap = small ? 1024 : 2048;
+  const w = Math.round(Math.min(cap, 1440 * L.s * dpr)), h = Math.round(w * 956 / 1440);
   if (glc.width !== w || glc.height !== h) { glc.width = w; glc.height = h; gl.viewport(0, 0, w, h); draw(performance.now()); }
 }
 function initGL() {
   try {
-    gl = glc.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    gl = glc.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
     if (!gl) return false;
     const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
     const fs = `precision mediump float;
@@ -135,6 +141,7 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),
 float tr(vec2 u){return texture2D(T,u).r;}
 void main(){
   vec4 a=texture2D(A,uv),b=texture2D(B,uv);
+  if(max(a.a,b.a)<0.005){gl_FragColor=vec4(0.);return;}
   float nz=vn(uv*vec2(14.,9.3)+t*vec2(.35,-.2))*.55+vn(uv*vec2(34.,22.)-t*.5)*.45;
   float tv=tr(uv)+(nz-.5)*.16;
   float m=smoothstep(.40,.47,tv);
@@ -178,17 +185,22 @@ const t0 = performance.now();
 function draw(now) {
   if (!glOk) return;
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, U.trail);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trail);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, trail);
   gl.uniform1f(U.t, (now - t0) / 1000);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 let lastT = null;
+const brush = document.createElement('canvas'); brush.width = brush.height = 64;
+{
+  const bc = brush.getContext('2d'), bg = bc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  bg.addColorStop(0, 'rgba(255,255,255,.9)'); bg.addColorStop(.6, 'rgba(255,255,255,.55)'); bg.addColorStop(1, 'rgba(255,255,255,0)');
+  bc.fillStyle = bg; bc.fillRect(0, 0, 64, 64);
+}
 function toFrame(e) { return { x: (e.clientX - L.fx) / L.s, y: (e.clientY - L.fy) / L.s }; }
 function blob(x, y, r) {
-  const g = tc.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.6, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-  tc.globalCompositeOperation = 'lighter'; tc.fillStyle = g; tc.beginPath(); tc.arc(x, y, r, 0, 7); tc.fill();
+  tc.globalCompositeOperation = 'lighter';
+  tc.drawImage(brush, x - r, y - r, r * 2, r * 2);
 }
 function stamp(e) {
   if (RM || !glOk) return;
@@ -197,7 +209,7 @@ function stamp(e) {
     const dx = x - lastT.x, dy = y - lastT.y, d = Math.hypot(dx, dy);
     if (d > 70) blob(x, y, 24);
     else {
-      const r = 24 + 10 * Math.min(1, d / 18), n = Math.max(1, Math.ceil(d / (r * .25)));
+      const r = 24 + 10 * Math.min(1, d / 18), n = Math.max(1, Math.ceil(d / (r * (isSmall() ? .4 : .25))));
       for (let i = 1; i <= n; i++) blob(lastT.x + dx * i / n, lastT.y + dy * i / n, r);
     }
   } else blob(x, y, 24);
@@ -226,7 +238,7 @@ function tick(now) {
     if (energy <= .004) { tc.fillStyle = '#000'; tc.fillRect(0, 0, TW, TH); energy = 0; }
     draw(now); more = more || energy > 0;
   }
-  if (!RM) {
+  if (!RM && !isSmall()) {
     const a = 1 - Math.exp(-dt / 220);
     cx += (tx - cx) * a; cy += (ty - cy) * a;
     if (Math.abs(tx - cx) > .0005 || Math.abs(ty - cy) > .0005) more = true; else { cx = tx; cy = ty; }
@@ -282,7 +294,10 @@ stage.addEventListener('pointermove', e => {
     if (pc) { showTip(pc, e); stage.classList.add('pt'); } else hideTip();
   }
 });
-function setTarget(e) { tx = clamp(e.clientX / innerWidth * 2 - 1, -1, 1); ty = clamp(e.clientY / innerHeight * 2 - 1, -1, 1); kick(); }
+function setTarget(e) {
+  if (isSmall()) return;
+  tx = clamp(e.clientX / innerWidth * 2 - 1, -1, 1); ty = clamp(e.clientY / innerHeight * 2 - 1, -1, 1); kick();
+}
 function release(e) {
   pressed = false; lastT = null;
   if (e.pointerType !== 'mouse') { tx = ty = 0; kick(); }
@@ -339,7 +354,8 @@ function heroReveal(T0 = 0) {
   });
   setTimeout(() => { band.style.opacity = ''; }, T0 + 440);
   setTimeout(() => slices.forEach(s => { s.getAnimations().forEach(a => a.cancel()); s.style.opacity = 0; }), T0 + 520);
-  model.animate([{ opacity: 0, filter: 'brightness(1.9) contrast(.6)' }, { opacity: 1, filter: 'none' }], { duration: 420, delay: T0 + 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+  const mkf = isSmall() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, filter: 'brightness(1.9) contrast(.6)' }, { opacity: 1, filter: 'none' }];
+  model.animate(mkf, { duration: 420, delay: T0 + 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
   $('#chevL').animate([{ transform: 'translateX(-420px)' }, { transform: 'none' }], { duration: 520, delay: T0 + 180, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
   $('#chevTR').animate([{ transform: 'translateX(420px)' }, { transform: 'none' }], { duration: 520, delay: T0 + 240, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
   settleHUD(T0 + 360);
@@ -516,7 +532,8 @@ async function toHero() {
   wipeOut();
   if (!RM) {
     A(wm, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250, fill: 'none' });
-    A(model, [{ opacity: 0, filter: 'brightness(1.9) contrast(.6)' }, { opacity: 1, filter: 'none' }], { duration: 520, delay: 120, fill: 'none' });
+    const mkf = isSmall() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, filter: 'brightness(1.9) contrast(.6)' }, { opacity: 1, filter: 'none' }];
+    A(model, mkf, { duration: 520, delay: 120, fill: 'none' });
     A($('#chevL'), [{ transform: 'translateX(-420px)' }, { transform: 'none' }], { duration: 520, delay: 180, fill: 'none' });
     A($('#chevTR'), [{ transform: 'translateX(420px)' }, { transform: 'none' }], { duration: 520, delay: 240, fill: 'none' });
     settleHUD(360);

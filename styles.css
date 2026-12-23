@@ -23,13 +23,13 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* ================= HERO ================= */
-#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:crosshair;background:var(--bg)}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:crosshair;background:var(--bg);contain:layout style}
 #stage.pt{cursor:pointer}
 .tex{position:absolute;inset:-24px;background-size:100% 100%;opacity:.6;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 48% 58% at 50% 46%,transparent 35%,#000 80%);
           mask-image:radial-gradient(ellipse 48% 58% at 50% 46%,transparent 35%,#000 80%)}
 #frame{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;
-  transform:translate(var(--fx),var(--fy)) scale(var(--s));pointer-events:none}
+  transform:translate(var(--fx),var(--fy)) scale(var(--s));pointer-events:none;contain:layout style}
 .chev{position:absolute;top:0;width:1440px;height:900px;overflow:visible;fill:var(--red)}
 #chevL{left:var(--clx,0px)}
 #chevTR{left:var(--crx,0px)}
@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .g2 .edge{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .g2 .hatch{position:absolute;right:.045em;top:.04em;width:.028em;height:.42em;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.95) 0 2px,transparent 2px 6px)}
 
-#model{position:absolute;left:0;top:-28px;width:1440px;height:956px}
+#model{position:absolute;left:0;top:-28px;width:1440px;height:956px;will-change:opacity}
 #model img,#model canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 #model canvas{opacity:0;transition:opacity .3s}
 #model.gl canvas{opacity:1}
@@ -116,6 +116,11 @@ a{color:inherit;text-decoration:none}
 .tP .card h1{font-size:22px;line-height:1.12}
 .tP .hint{top:calc(64px + var(--cardH,120px) + 10px);bottom:auto;left:0;right:0;margin:0 auto;padding:10px 14px 10px 34px}
 .tP .hint span{font-size:12px;line-height:1.55;letter-spacing:.06em}
+@media (max-width:820px),(hover:none){
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(232,234,236,.58)}
+  .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(240,241,242,.88)}
+  .card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(236,238,240,.86)}
+}
 
 /* tip + spec */
 #tip{position:fixed;z-index:40;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .16s;font-family:"JB Mono",ui-monospace,monospace;text-transform:uppercase}
